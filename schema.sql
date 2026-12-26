@@ -1,4 +1,10 @@
-CREATE TABLE IF NOT EXISTS cateogries (
-    id INTEGER PRIMARY KEY ,
-    name NOT NULL UNIQUE
+CREATE TABLE IF NOT EXISTS categories (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS products (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    category_id INTEGER NOT NULL REFERENCES categories (id)
 );
