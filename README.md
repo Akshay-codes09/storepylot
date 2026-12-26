@@ -1,63 +1,30 @@
-# MilkMitra – Milk Delivery & Billing Management System
+# StorePylot
 
-MilkMitra is a web-based milk delivery and billing management system
+A Python-powered management platform for small retail stores.
+"Py" in the name stands for Python.
 
-## Project Objective
+## Planned Features (Version 1)
 
-To develop a practical application that simplifies milk delivery management and automatically calculates customer bills based on actual deliveries.
+- Products and categories
+- Suppliers and purchases
+- Sales with multiple items
+- Automatic stock updates
+- Simple dashboard
+- Owner login
 
-## Planned Features
+Returns, customers, orders, expenses, reports and assets will come later.
 
-- Customer management
-- Morning and evening delivery tracking
-- Customer holidays and supplier holidays
-- Milk quantity and price management
-- Automatic monthly bill calculation
-- Payment tracking
-- Pending balance management
-- Supplier dashboard
+## Tech Stack
 
-## Technology Stack
+- Python and Flask
+- SQLite
+- HTML, CSS and JavaScript
+- Git and GitHub
 
-| Python | Backend logic |
-| Flask | Web framework |
-| HTML5 | Frontend structure |
-| CSS3 | Frontend styling |
-| JavaScript |
-| SQLite | Database |
-| Git & GitHub | Version control |
+## Current Status
 
-## Current Development Progress
+Planning stage. Application code has not started yet.
 
-### Completed
-- Basic daily billing calculation
-- Multiple-day billing calculation
-- Customer information using Python dictionaries
-- Customer-wise daily charge calculation
+## Author
 
-
-### Upcoming
-- Python OOP
-- Database integration
-- Flask backend
-- Frontend development
-- Automated monthly billing
-
-## Project Structure
-
-```text
-MilkMitra/
-│
-├── billing.py
-└── README.md
-```
-
-## Project Status
-
-Currently under development as a learning and practical software engineering project.
-
-More features will be added gradually.
-
----
-
-**MilkMitra – Making Milk Delivery Management Simpler.**
+Akshay Jain
