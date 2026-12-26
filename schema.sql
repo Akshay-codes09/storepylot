@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS cateogries (
+    id INTEGER PRIMARY KEY ,
+    name NOT NULL UNIQUE
+);
