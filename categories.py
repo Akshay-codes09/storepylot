@@ -27,6 +27,32 @@ def get_categories():
     return rows
 
 
-if __name__ == "__main__":
-    add_category("Keyboards")
-    print(get_categories())
+def rename_category(category_id, new_name):
+    connection = sqlite3.connect(DATABASE)
+    try:
+        cursor = connection.execute(
+            "UPDATE categories SET name = ? WHERE id = ?",
+            (new_name, category_id)
+        )
+        connection.commit()
+        print("Renamed" if cursor.rowcount else "ID not found")
+    except sqlite3.IntegrityError:
+        print("That name already exists")
+    finally:
+        connection.close()
+
+
+def delete_category(category_id):
+    connection = sqlite3.connect(DATABASE)
+    connection.execute("PRAGMA foreign_keys = ON")
+    try:
+        cursor = connection.execute(
+            "DELETE FROM categories WHERE id = ?",
+            (category_id,)
+        )
+        connection.commit()
+        print("Deleted" if cursor.rowcount else "ID not found")
+    except sqlite3.IntegrityError:
+        print("Cannot delete: products use this category")
+    finally:
+        connection.close()
