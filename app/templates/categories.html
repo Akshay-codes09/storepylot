@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - StorePylot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Categories</h1>
+
+    <form method="post">
+        <input type="text" name="name" placeholder="Category name" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+        {% for category in categories %}
+            <li>{{ category[1] }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html> 
