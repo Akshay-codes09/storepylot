@@ -3,10 +3,13 @@ from categories import (
     rename_category, delete_category
 )
 from products import add_product, get_products, update_price, remove_product
+from suppliers import add_supplier, get_suppliers, update_supplier, remove_supplier 
+from purchase import add_purchase
 
 while True:
     print("\n1. Add category  2. View  3. Rename  4. Delete  5. Exit")
-    print("6. Add product  7. View products  8. Change price  9. Remove")
+    print("6. Add product  7. View products  8. Change price  9. Remove") 
+    print(" 10. Add supplier  11. View suppliers  12. Update supplier  13. Remove supplier")
     choice = input("Enter your choice: ")
 
     if choice == "1":
@@ -50,5 +53,33 @@ while True:
             print("Price must be a number")
     elif choice == "9":
         remove_product(input("Product ID: "))
+    elif choice == "10":
+        name = input("Supplier name: ").strip()
+        phone = input("Phone: ").strip()
+        address = input("Address: ").strip()
+        if name:
+            add_supplier(name, phone, address)
+    elif choice == "11":
+        for row in get_suppliers():
+            print(row[0], row[1], row[2], row[3])
+    elif choice == "12":
+        supplier_id = input("Supplier ID: ")
+        name = input("New name: ").strip()
+        phone = input("New phone: ").strip()
+        address = input("New address: ").strip()
+        if name:
+            update_supplier(supplier_id, name, phone, address)
+    elif choice == "13":
+        remove_supplier(input("Supplier ID: "))  
+    elif choice == "p":
+        supplier_id = input("Supplier ID: ")
+        product_id = input("Product ID: ")
+        try:
+            quantity = int(input("Quantity: "))
+            unit_cost = float(input("Cost per item (Rs): "))
+        except ValueError:
+            print("Enter numbers only")
+            continue
+        add_purchase(supplier_id, product_id, quantity, unit_cost)  
     else:
         print("Invalid choice")

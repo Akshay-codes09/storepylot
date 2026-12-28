@@ -13,3 +13,44 @@ CREATE TABLE IF NOT EXISTS products (
     stock_quantity INTEGER NOT NULL DEFAULT 0 CHECK (stock_quantity >= 0),
     is_active INTEGER NOT NULL DEFAULT 1
 );
+CREATE TABLE IF NOT EXISTS suppliers (
+    id INTEGER PRIMARY KEY, 
+    name TEXT NOT NULL ,
+    phone TEXT NOT NULL, 
+    address TEXT , 
+    is_active INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS purchases (
+    id INTEGER PRIMARY KEY,
+    supplier_id INTEGER NOT NULL REFERENCES suppliers (id),
+    purchase_date TEXT NOT NULL,
+    total_amount_paise INTEGER NOT NULL CHECK (total_amount_paise >= 0)
+  
+);
+CREATE TABLE IF NOT EXISTS purchase_items (
+    id INTEGER PRIMARY KEY,
+    purchase_id INTEGER NOT NULL REFERENCES purchases (id),
+    product_id INTEGER NOT NULL REFERENCES products (id),
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    unit_cost_paise INTEGER NOT NULL CHECK (unit_cost_paise >= 0)
+);
+CREATE TABLE IF NOT EXISTS purchases (
+    id INTEGER PRIMARY KEY,
+    supplier_id INTEGER NOT NULL REFERENCES suppliers (id),
+    purchase_date TEXT NOT NULL,
+    total_amount_paise INTEGER NOT NULL CHECK (total_amount_paise >= 0)
+);
+CREATE TABLE IF NOT EXISTS purchase_items (
+    id INTEGER PRIMARY KEY,
+    purchase_id INTEGER NOT NULL REFERENCES purchases (id),
+    product_id INTEGER NOT NULL REFERENCES products (id),
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    unit_cost_paise INTEGER NOT NULL CHECK (unit_cost_paise >= 0)
+);
+CREATE TABLE IF NOT EXISTS stock_movements (
+    id INTEGER PRIMARY KEY,
+    product_id INTEGER NOT NULL REFERENCES products (id),
+    quantity INTEGER NOT NULL,
+    reason TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
