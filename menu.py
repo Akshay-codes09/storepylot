@@ -41,7 +41,7 @@ while True:
             add_product(name, category_id, sku, buy, sell)
     elif choice == "7":
         for row in get_products():
-            print(row[0], row[1], row[2], row[3], row[4] / 100)
+            print(row[0], row[1], row[2], row[3], row[4] / 100, "stock:", row[5])
     elif choice == "8":
         product_id = input("Product ID: ")
         try:

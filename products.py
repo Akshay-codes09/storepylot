@@ -27,7 +27,8 @@ def get_products():
     connection = sqlite3.connect(DATABASE)
     rows = connection.execute(
         """SELECT products.id, products.name, categories.name,
-                  products.sku, products.selling_price_paise
+                  products.sku, products.selling_price_paise,
+                  products.stock_quantity 
            FROM products
            JOIN categories ON products.category_id = categories.id
            WHERE products.is_active = 1"""
