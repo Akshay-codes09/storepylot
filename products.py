@@ -67,3 +67,30 @@ def remove_product(product_id):
         print("Removed")
     else:
         print("ID not found")
+
+def get_inventory():
+    connection = sqlite3.connect(DATABASE)
+    rows = connection.execute(
+        """SELECT products.id, products.name, categories.name,
+                  products.sku, products.selling_price_paise,
+                  products.stock_quantity, products.purchase_price_paise
+           FROM products
+           JOIN categories ON products.category_id = categories.id
+           WHERE products.is_active = 1"""
+    ).fetchall()
+    connection.close()
+    return rows
+
+def get_low_stock():
+    connection = sqlite3.connect(DATABASE)
+    rows = connection.execute(
+        """SELECT products.id,
+                products.name, 
+                  products.sku,
+                  products.stock_quantity
+           FROM products
+           JOIN categories ON products.category_id = categories.id
+           WHERE products.is_active = 1 AND products.stock_quantity <= 5"""
+    ).fetchall()
+    connection.close()
+    return rows

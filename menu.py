@@ -2,15 +2,21 @@ from categories import (
     add_category, get_categories,
     rename_category, delete_category
 )
-from products import add_product, get_products, update_price, remove_product
+from products import add_product, get_products, update_price, remove_product, get_inventory, get_low_stock
 from suppliers import add_supplier, get_suppliers, update_supplier, remove_supplier 
-from purchase import add_purchase
-from sale import add_sale 
+from purchase import add_purchase, get_purchases
+from sale import add_sale, get_sales
+from returns import add_return, get_returns 
+from expenses import add_expense, get_expenses, delete_expense
+from dashboard import get_dashboard
 while True:
     print("\n1. Add category  2. View  3. Rename  4. Delete  5. Exit")
     print("6. Add product  7. View products  8. Change price  9. Remove") 
     print(" 10. Add supplier  11. View suppliers  12. Update supplier  13. Remove supplier" )
-    print("14. Add purchase  15. Add sale")
+    print("14. Add purchase  15. Add sale 16. View sales History")
+    print("17. View Return History 18. View Purchase History 19. View Inventory 20. View Low Stock")
+    print("21. Add expense 22. View expenses 23. Delete expense")
+    print("24. Dashboard")
     choice = input("Enter your choice: ")
 
     if choice == "1":
@@ -90,5 +96,90 @@ while True:
             print("Enter a number")
             continue
         add_sale(product_id, quantity, "Cash")
-    else:
+    elif choice == "16":
+        for row in get_sales():
+            print(
+            "Sale ID:", row[0],
+            "| Date:", row[1],
+            "| Product:", row[2],
+            "| Quantity:", row[3],
+            "| Total: Rs.", row[4] / 100,
+            "| Payment:", row[5]
+        )
+    elif choice == "17":
+        for row in get_returns():
+            print(
+            "Return ID:", row[0],
+            "| Sale ID:", row[1],
+            "| Date:", row[2],
+            "| Product ID:", row[3],
+            "| Quantity:", row[4],
+            "| Condition:", row[5],
+            "| Refund: Rs.", row[6] / 100
+        )
+    elif choice == "18":
+        for row in get_purchases():
+            print(
+            "Purchase ID:", row[0],
+            "| Supplier:", row[1],
+            "| Date:", row[2],
+            "| Product:", row[3],
+            "| Quantity:", row[4],
+            "| Unit Cost: Rs.", row[5] / 100,
+            "| Total: Rs.", row[6] / 100
+        )
+    elif choice == "19":
+        for row in get_inventory():
+            print(
+            "Product ID:", row[0],
+            "| Name:", row[1],
+            "| Category:", row[2],
+            "| SKU:", row[3],
+            "| Selling Price: Rs.", row[4] / 100,
+            "| Stock Quantity:", row[5],
+            "| Purchase Price: Rs.", row[6] / 100
+        )
+    elif choice == "20":
+        for row in get_low_stock():
+            print(
+            "LOW STOCK REPORT",
+            "Product ID:", row[0],
+            "| Name:", row[1],
+            "| SKU:", row[2],
+            "| Stock Quantity:", row[3]
+        )
+    elif choice == "21":
+        description = input("Expense description: ").strip()
+        try:
+            amount = float(input("Amount (Rs): "))
+        except ValueError:
+            print("Enter a number")
+            continue
+        if description:
+            add_expense(description, amount)
+    elif choice == "22":
+        for row in get_expenses():
+            print(
+            "Expense ID:", row[0],
+            "| Title:", row[1],
+            "| Category:", row[2],
+            "| Amount: Rs.", row[3] / 100,
+            "| Date:", row[4],
+            "| Description:", row[5]
+        )
+    elif choice == "23":    
+     expense_id = int(input("Expense ID: "))
+     delete_expense(expense_id)  
+    elif choice == "24":
+     data = get_dashboard()
+
+    print("\n===== STOREPYLOT DASHBOARD =====")
+    print("Total Products:", data[0])
+    print("Total Suppliers:", data[1])
+    print("Total Sales: Rs.", data[2] / 100)
+    print("Total Purchases: Rs.", data[3] / 100)
+    print("Total Expenses: Rs.", data[4] / 100)
+    print("Total Refunds: Rs.", data[5] / 100)
+    print("Inventory Value: Rs.", data[6] / 100)
+else:
         print("Invalid choice")

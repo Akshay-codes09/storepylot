@@ -49,5 +49,16 @@ def add_purchase(supplier_id, product_id, quantity, unit_cost):
         connection.close()
 
 
-if __name__ == "__main__":
-    add_purchase(1, 1, 10, 800)
+def get_purchases():
+    connection = sqlite3.connect(DATABASE)
+    rows = connection.execute(
+        """SELECT purchases.id, suppliers.name, purchases.purchase_date,
+                  products.name, purchase_items.quantity,
+                  purchase_items.unit_cost_paise, purchases.total_amount_paise
+           FROM purchases
+           JOIN suppliers ON purchases.supplier_id = suppliers.id
+           JOIN purchase_items ON purchases.id = purchase_items.purchase_id
+           JOIN products ON purchase_items.product_id = products.id"""
+    ).fetchall()
+    connection.close()
+    return rows

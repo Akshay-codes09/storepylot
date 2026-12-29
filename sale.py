@@ -74,5 +74,13 @@ def add_sale(product_id, quantity, payment_method):
         connection.close()
 
 
-if __name__ == "__main__":
-    add_sale(1, 2, "Cash")
+def get_sales():
+    connection = sqlite3.connect(DATABASE)
+    rows = connection.execute(
+        """SELECT sales.id, sales.sale_date, products.id, sale_items.quantity, sales.total_amount_paise, sales.payment_method
+           FROM sales
+           JOIN sale_items ON sales.id = sale_items.sale_id
+           JOIN products ON sale_items.product_id = products.id"""
+    ).fetchall()
+    connection.close()
+    return rows

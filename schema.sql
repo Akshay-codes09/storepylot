@@ -68,3 +68,25 @@ CREATE TABLE IF NOT EXISTS sale_items (
     unit_price_paise INTEGER NOT NULL CHECK (unit_price_paise >= 0),
     unit_cost_paise INTEGER NOT NULL CHECK (unit_cost_paise >= 0)
 );
+CREATE TABLE IF NOT EXISTS returns (
+    id INTEGER PRIMARY KEY,
+    sale_id INTEGER NOT NULL REFERENCES sales (id),
+    return_date TEXT NOT NULL,
+    refund_amount_paise INTEGER NOT NULL CHECK (refund_amount_paise >= 0)
+);
+CREATE TABLE IF NOT EXISTS return_items (
+    id INTEGER PRIMARY KEY,
+    return_id INTEGER NOT NULL REFERENCES returns (id),
+    product_id INTEGER NOT NULL REFERENCES products (id),
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    unit_refund_paise INTEGER NOT NULL CHECK (unit_refund_paise >= 0),
+    condition TEXT NOT NULL CHECK (condition IN ('resellable', 'damaged'))
+);
+CREATE TABLE IF NOT EXISTS expenses (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    category TEXT NOT NULL,
+    expense_date TEXT NOT NULL,
+    amount_paise INTEGER NOT NULL CHECK (amount_paise >= 0),
+    description TEXT NOT NULL
+);
