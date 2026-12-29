@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Categories - StorePylot{% endblock %}
+
+{% block page_heading %}Categories{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h2>Manage Categories</h2>
+    <p>Organise your products into categories for easier management.</p>
+</div>
+
+<div class="content-card">
+
+    <h3>Add New Category</h3>
+
+    <form method="POST" class="category-form">
+
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter category name"
+            required
+        >
+
+        <button type="submit">+ Add Category</button>
+
+    </form>
+
+    <hr>
+
+    <div class="category-header">
+        <h3>Existing Categories</h3>
+        <span>{{ categories|length }} Categories</span>
+    </div>
+
+    <ul class="category-list">
+
+        {% for category in categories %}
+
+            <li>
+                <span>{{ category[1] }}</span>
+            </li>
+
+        {% else %}
+
+            <li class="empty-state">
+                No categories added yet.
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+</div>
+
+{% endblock %}

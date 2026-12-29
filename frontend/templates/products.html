@@ -1,0 +1,138 @@
+
+{% extends "base.html" %}
+
+{% block title %}Products - StorePylot{% endblock %}
+
+{% block page_heading %}Products{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h2>Product Management</h2>
+    <p>Manage your store products, prices and inventory.</p>
+</div>
+
+<div class="content-card">
+
+    <h3>Add New Product</h3>
+
+    <form method="POST" class="product-form">
+
+        <input type="text" name="name"
+               placeholder="Product name" required>
+
+        <input type="text" name="sku"
+               placeholder="SKU" required>
+
+        <input type="number" name="category_id"
+               placeholder="Category ID" min="1" required>
+
+        <input type="number" name="purchase_price"
+               placeholder="Purchase price (₹)"
+               min="0" step="0.01" required>
+
+        <input type="number" name="selling_price"
+               placeholder="Selling price (₹)"
+               min="0" step="0.01" required>
+
+        <button type="submit">+ Add Product</button>
+
+    </form>
+
+</div>
+
+
+<div class="content-card">
+
+    <h3>All Products</h3>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>Category</th>
+                    <th>SKU</th>
+                    <th>Selling Price</th>
+                    <th>Stock</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+                    <td>{{ product[0] }}</td>
+                    <td>{{ product[1] }}</td>
+                    <td>{{ product[2] }}</td>
+                    <td>{{ product[3] }}</td>
+                    <td>₹{{ "%.2f"|format(product[4] / 100) }}</td>
+                    <td>{{ product[5] }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="6">No products added yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<div class="content-card">
+
+    <h3>Low Stock Products</h3>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Remaining Stock</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for product in low_stock %}
+
+                <tr>
+                    <td>{{ product[0] }}</td>
+                    <td>{{ product[1] }}</td>
+                    <td>{{ product[2] }}</td>
+                    <td>{{ product[3] }}</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">No low-stock products.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

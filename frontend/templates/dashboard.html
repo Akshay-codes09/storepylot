@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - StorePylot{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-intro">
+    <div>
+        <h2>Welcome to StorePylot!</h2>
+        <p>Here's an overview of your store's performance.</p>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+
+    <div class="stat-card">
+        <span>Total Products</span>
+        <h2>{{ dashboard_data[0] }}</h2>
+        <p>Products in inventory</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Total Suppliers</span>
+        <h2>{{ dashboard_data[1] }}</h2>
+        <p>Registered suppliers</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Total Sales</span>
+        <h2>₹{{ "%.2f"|format(dashboard_data[2] / 100) }}</h2>
+        <p>Recorded sales</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Total Purchases</span>
+        <h2>₹{{ "%.2f"|format(dashboard_data[3] / 100) }}</h2>
+        <p>Recorded purchases</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Total Expenses</span>
+        <h2>₹{{ "%.2f"|format(dashboard_data[4] / 100) }}</h2>
+        <p>Business expenses</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Total Refunds</span>
+        <h2>₹{{ "%.2f"|format(dashboard_data[5] / 100) }}</h2>
+        <p>Customer refunds</p>
+    </div>
+
+    <div class="stat-card">
+        <span>Inventory Value</span>
+        <h2>₹{{ "%.2f"|format(dashboard_data[6] / 100) }}</h2>
+        <p>Current inventory value</p>
+    </div>
+
+</div>
+
+{% endblock %}

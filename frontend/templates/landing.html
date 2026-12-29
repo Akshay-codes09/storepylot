@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StorePylot | Smart Store Management</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+
+<body>
+
+    
+    <nav class="landing-nav">
+
+        <div class="brand">
+            StorePylot<span>.</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#demo">Demo</a>
+        </div>
+
+        <a href="/dashboard" class="nav-button">Launch App →</a>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-tag">SMART STORE MANAGEMENT</span>
+
+            <h1>
+                Run Your Store.<br>
+                <span>Smarter Every Day.</span>
+            </h1>
+
+            <p>
+                Manage inventory, track sales, organise purchases
+                and understand your business — all from one place.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/dashboard" class="primary-button">Explore Storepylot</a>
+            
+            </div>
+
+        </div>
+        <div class="hero-preview">
+         <video autoplay muted loop playsinline>
+            <source src="{{ url_for('static', filename='video/dashboard-demo.mp4') }}"
+             type="video/mp4">
+                      Your browser does not support video.
+                 </video>
+            </div>
+        
+
+    </section>
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <div class="section-heading">
+        <span class="section-tag">ABOUT STOREPYLOT</span>
+        <h2>Everything Your Store Needs.<br>
+            <span>All in One Place.</span>
+        </h2>
+        <p>
+            StorePylot brings your everyday store operations together.
+            From tracking inventory to managing sales and purchases,
+            keep your business organised through one simple platform.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+        <span class="section-tag">WHAT YOU CAN DO</span>
+        <h2>Powerful Tools for<br>Everyday Store Operations</h2>
+        <p>
+            Manage different parts of your store without switching
+            between multiple tools.
+        </p>
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">📦</div>
+            <h3>Inventory Management</h3>
+            <p>Organise products, categories and stock levels in one place.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🛒</div>
+            <h3>Sales Tracking</h3>
+            <p>Record sales and keep track of your store's transactions.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🚚</div>
+            <h3>Purchase Management</h3>
+            <p>Manage suppliers, purchases and incoming stock.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">↩️</div>
+            <h3>Returns & Refunds</h3>
+            <p>Keep records of returned products and customer refunds.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💰</div>
+            <h3>Expense Tracking</h3>
+            <p>Record business expenses and monitor store spending.</p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Reports & Analytics</h3>
+            <p>Understand your store's performance through useful insights.</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- CALL TO ACTION SECTION -->
+
+<section class="cta-section">
+
+    <div class="cta-content">
+        <span class="section-tag">GET STARTED</span>
+
+        <h2>Ready to Manage Your Store<br>
+            <span>the Smarter Way?</span>
+        </h2>
+
+        <p>
+            Bring your store operations together with StorePylot.
+            Explore a simpler way to manage your business.
+        </p>
+
+        <a href="/dashboard" class="cta-button">
+            Explore StorePylot →
+        </a>
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="landing-footer">
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <h2>StorePylot<span>.</span></h2>
+            <p>Making everyday store management simpler.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#demo">Demo</a>
+            <a href="/dashboard">Launch App</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 StorePylot. All rights reserved.</p>
+        <p>Built to simplify store management.</p>
+    </div>
+
+</footer>
+</body>
+</html>

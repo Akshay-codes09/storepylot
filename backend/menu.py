@@ -1,14 +1,14 @@
-from categories import (
+from backend.categories import (
     add_category, get_categories,
     rename_category, delete_category
 )
-from products import add_product, get_products, update_price, remove_product, get_inventory, get_low_stock
-from suppliers import add_supplier, get_suppliers, update_supplier, remove_supplier 
-from purchase import add_purchase, get_purchases
-from sale import add_sale, get_sales
-from returns import add_return, get_returns 
-from expenses import add_expense, get_expenses, delete_expense
-from dashboard import get_dashboard
+from backend.products import add_product, get_products, update_price, remove_product, get_inventory, get_low_stock
+from backend.suppliers import add_supplier, get_suppliers, update_supplier, remove_supplier 
+from backend.purchase import add_purchase, get_purchases
+from backend.sale import add_sale, get_sales
+from backend.returns import add_return, get_returns 
+from backend.expenses import add_expense, get_expenses, delete_expense
+from backend.dashboard import get_dashboard
 while True:
     print("\n1. Add category  2. View  3. Rename  4. Delete  5. Exit")
     print("6. Add product  7. View products  8. Change price  9. Remove") 
