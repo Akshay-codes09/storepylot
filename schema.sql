@@ -54,3 +54,17 @@ CREATE TABLE IF NOT EXISTS stock_movements (
     reason TEXT NOT NULL,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+CREATE TABLE IF NOT EXISTS sales (
+    id INTEGER PRIMARY KEY,
+    sale_date TEXT NOT NULL,
+    total_amount_paise INTEGER NOT NULL CHECK (total_amount_paise >= 0),
+    payment_method TEXT NOT NULL CHECK (payment_method IN ('Cash', 'UPI'))
+);
+CREATE TABLE IF NOT EXISTS sale_items (
+    id INTEGER PRIMARY KEY,
+    sale_id INTEGER NOT NULL REFERENCES sales (id),
+    product_id INTEGER NOT NULL REFERENCES products (id),
+    quantity INTEGER NOT NULL CHECK (quantity > 0),
+    unit_price_paise INTEGER NOT NULL CHECK (unit_price_paise >= 0),
+    unit_cost_paise INTEGER NOT NULL CHECK (unit_cost_paise >= 0)
+);

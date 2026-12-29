@@ -5,11 +5,12 @@ from categories import (
 from products import add_product, get_products, update_price, remove_product
 from suppliers import add_supplier, get_suppliers, update_supplier, remove_supplier 
 from purchase import add_purchase
-
+from sale import add_sale 
 while True:
     print("\n1. Add category  2. View  3. Rename  4. Delete  5. Exit")
     print("6. Add product  7. View products  8. Change price  9. Remove") 
-    print(" 10. Add supplier  11. View suppliers  12. Update supplier  13. Remove supplier")
+    print(" 10. Add supplier  11. View suppliers  12. Update supplier  13. Remove supplier" )
+    print("14. Add purchase  15. Add sale")
     choice = input("Enter your choice: ")
 
     if choice == "1":
@@ -71,7 +72,7 @@ while True:
             update_supplier(supplier_id, name, phone, address)
     elif choice == "13":
         remove_supplier(input("Supplier ID: "))  
-    elif choice == "p":
+    elif choice == "14":
         supplier_id = input("Supplier ID: ")
         product_id = input("Product ID: ")
         try:
@@ -81,5 +82,13 @@ while True:
             print("Enter numbers only")
             continue
         add_purchase(supplier_id, product_id, quantity, unit_cost)  
+    elif choice == "15":
+        product_id = input("Product ID: ")
+        try:
+            quantity = int(input("Quantity: "))
+        except ValueError:
+            print("Enter a number")
+            continue
+        add_sale(product_id, quantity, "Cash")
     else:
         print("Invalid choice")
