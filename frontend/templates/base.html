@@ -20,84 +20,93 @@
             <div class="logo">
                 StorePylot
             </div>
-           <nav>
 
-    <p class="nav-heading">OVERVIEW</p>
+            <nav>
 
-        <a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}">
-    <span class="nav-icon">▦</span>
-    Dashboard
-</a>
+                <!-- OVERVIEW -->
+                <p class="nav-heading">OVERVIEW</p>
 
-        <a href="/products" class="nav-link {% if request.path == '/products' %}active{% endif %}">
-     <span class="nav-icon">▦</span>
-     products
-</a>
-   
-
-    <a href="/categories" class="nav-link {% if request.path == '/categories' %}active{% endif %}">
-        <span class="nav-icon">▧</span>
-        <span>Categories</span>
-    </a>
+                <a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
 
 
-    <p class="nav-heading">PURCHASE MANAGEMENT</p>
+                <!-- INVENTORY MANAGEMENT -->
+                <p class="nav-heading">INVENTORY MANAGEMENT</p>
 
-    <a href="#" class="nav-link">
-        <span class="nav-icon">♙</span>
-        <span>Suppliers</span>
-    </a>
+                <a href="/products" class="nav-link {% if request.path == '/products' %}active{% endif %}">
+                    <span class="nav-icon">▦</span>
+                    <span>Products</span>
+                </a>
 
-    <a href="#" class="nav-link">
-        <span class="nav-icon">▣</span>
-        <span>Purchases</span>
-    </a>
-
-
-    <p class="nav-heading">SALES MANAGEMENT</p>
-
-    <a href="#" class="nav-link">
-        <span class="nav-icon">₹</span>
-        <span>Sales</span>
-    </a>
-
-    <a href="#" class="nav-link">
-        <span class="nav-icon">♙</span>
-        <span>Customers</span>
-    </a>
-
-    <a href="#" class="nav-link">
-        <span class="nav-icon">↩</span>
-        <span>Returns & Refunds</span>
-    </a>
+                <a href="/categories" class="nav-link {% if request.path == '/categories' %}active{% endif %}">
+                    <span class="nav-icon">▧</span>
+                    <span>Categories</span>
+                </a>
 
 
-    <p class="nav-heading">FINANCE</p>
+                <!-- PURCHASE MANAGEMENT -->
+                <p class="nav-heading">PURCHASE MANAGEMENT</p>
 
-    <a href="#" class="nav-link">
-        <span class="nav-icon">▤</span>
-        <span>Expenses</span>
-    </a>
+                <a href="/suppliers" class="nav-link {% if request.path == '/suppliers' %}active{% endif %}">
+                    <span class="nav-icon">♙</span>
+                    <span>Suppliers</span>
+                </a>
 
-    <a href="#" class="nav-link">
-        <span class="nav-icon">▥</span>
-        <span>Reports & Analytics</span>
-    </a>
+                <a href="/purchases" class="nav-link {% if request.path == '/purchases' %}active{% endif %}">
+                    <span class="nav-icon">▣</span>
+                    <span>Purchases</span>
+                </a>
 
 
-    <p class="nav-heading">STORE MANAGEMENT</p>
+                <!-- SALES MANAGEMENT -->
+                <p class="nav-heading">SALES MANAGEMENT</p>
 
-    <a href="#" class="nav-link">
-        <span class="nav-icon">▣</span>
-        <span>Assets</span>
-    </a>
+                <a href="/sales" class="nav-link {% if request.path == '/sales' %}active{% endif %}">
+                    <span class="nav-icon">₹</span>
+                    <span>Sales</span>
+                </a>
 
-    <a href="#" class="nav-link">
-        <span class="nav-icon">▢</span>
-        <span>Orders</span>
-    </a>
+                <a href="/customers" class="nav-link {% if request.path == '/customers' %}active{% endif %}">
+                    <span class="nav-icon">♙</span>
+                    <span>Customers</span>
+                </a>
 
-</nav>
+                <a href="/returns" class="nav-link {% if request.path == '/returns' %}active{% endif %}">
+                    <span class="nav-icon">↩</span>
+                    <span>Returns & Refunds</span>
+                </a>
+
+
+                <!-- FINANCE -->
+                <p class="nav-heading">FINANCE</p>
+
+                <a href="/expenses" class="nav-link {% if request.path == '/expenses' %}active{% endif %}">
+                    <span class="nav-icon">▤</span>
+                    <span>Expenses</span>
+                </a>
+
+                <a href="/reports" class="nav-link {% if request.path == '/reports' %}active{% endif %}">
+                    <span class="nav-icon">▥</span>
+                    <span>Reports & Analytics</span>
+                </a>
+
+
+                <!-- STORE MANAGEMENT -->
+                <p class="nav-heading">STORE MANAGEMENT</p>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">▣</span>
+                    <span>Assets</span>
+                </a>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">▢</span>
+                    <span>Orders</span>
+                </a>
+
+            </nav>
 
         </aside>
 

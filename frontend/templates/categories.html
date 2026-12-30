@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Categories - StorePylot{% endblock %}
@@ -36,23 +35,32 @@
         <span>{{ categories|length }} Categories</span>
     </div>
 
-    <ul class="category-list">
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Category ID</th>
+                    <th>Category Name</th>
+                </tr>
+            </thead>
 
-        {% for category in categories %}
+            <tbody>
+                {% for category in categories %}
+                <tr>
+                    <td>{{ category[0] }}</td>
+                    <td>{{ category[1] }}</td>
+                </tr>
 
-            <li>
-                <span>{{ category[1] }}</span>
-            </li>
-
-        {% else %}
-
-            <li class="empty-state">
-                No categories added yet.
-            </li>
-
-        {% endfor %}
-
-    </ul>
+                {% else %}
+                <tr>
+                    <td colspan="2" class="empty-state">
+                        No categories added yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 
 </div>
 

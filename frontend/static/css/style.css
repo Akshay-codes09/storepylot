@@ -320,3 +320,80 @@ a {
         grid-template-columns: 1fr;
     }
 }
+/* Purchase form layout fix */
+.category-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+}
+
+.category-form input {
+    flex: 1 1 200px;
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.category-form button {
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    white-space: nowrap;
+}
+
+.content-card {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+}
+/* Table Styling */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+table th,
+table td {
+    padding: 14px 16px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+table th {
+    background: #f3f4f6;
+    font-weight: 600;
+    color: #333333;
+}
+
+table td {
+    color: #444444;
+}
+
+table tr:hover {
+    background: #f9fafb;
+}
+/* Sidebar Section Headings */
+
+.nav-heading {
+    font-size: 11px;
+    font-weight: 700;
+    color: #8b9bb4;
+    letter-spacing: 1.2px;
+    margin: 28px 12px 12px;
+    text-transform: uppercase;
+}
+
+/* First heading spacing */
+nav .nav-heading:first-child {
+    margin-top: 15px;
+}

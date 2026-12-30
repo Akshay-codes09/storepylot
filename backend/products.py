@@ -1,7 +1,5 @@
 import sqlite3
-
-DATABASE = "instance/storepylot.db"
-
+from backend.db_config import DATABASE
 
 def add_product(name, category_id, sku, purchase_price, selling_price):
     connection = sqlite3.connect(DATABASE)

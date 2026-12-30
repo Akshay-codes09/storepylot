@@ -1,8 +1,6 @@
 import sqlite3
 from datetime import date
-
-DATABASE = "instance/storepylot.db"
-
+from backend.db_config import DATABASE
 
 def add_sale(product_id, quantity, payment_method):
     if quantity <= 0:

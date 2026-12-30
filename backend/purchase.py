@@ -1,10 +1,11 @@
+from multiprocessing import connection
 import sqlite3
 from datetime import date
-
-DATABASE = "instance/storepylot.db"
+from backend.db_config import DATABASE
 
 
 def add_purchase(supplier_id, product_id, quantity, unit_cost):
+    print("PURCHASES IN DATABASE:", get_purchases())
     cost_paise = round(unit_cost * 100)
     total_paise = quantity * cost_paise
 
@@ -43,8 +44,9 @@ def add_purchase(supplier_id, product_id, quantity, unit_cost):
 
         connection.commit() 
         print("Purchase saved")
-    except sqlite3.IntegrityError as error:
-        print("Could not save:", error)
+    except Exception as error:
+        print("PURCHASE ERROR:", repr(error))
+        connection.rollback()
     finally:
         connection.close()
 

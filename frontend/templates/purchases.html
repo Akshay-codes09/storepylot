@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Purchases - StorePylot{% endblock %}
+
+{% block page_heading %}Purchase Management{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h2>Manage Purchases</h2>
+    <p>Record stock purchases from suppliers and track your purchase history.</p>
+</div>
+
+<div class="content-card">
+
+    <h3>Record New Purchase</h3>
+
+    <form method="POST" action="{{ url_for('purchases_page') }}" class="category-form">
+
+        <input type="number" name="supplier_id" placeholder="Supplier ID" required>
+
+        <input type="number" name="product_id" placeholder="Product ID" required>
+
+        <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+
+        <input type="number" name="unit_cost" placeholder="Cost per item (₹)" step="0.01" min="0.01" required>
+
+        <button type="submit">+ Add Purchase</button>
+
+    </form>
+
+    <hr>
+
+    <div class="category-header">
+        <h3>Purchase History</h3>
+        <span>{{ purchases|length }} Purchases</span>
+    </div>
+
+    <div class="table-container">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Supplier</th>
+                <th>Date</th>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Unit Cost</th>
+                <th>Total</th>
+            </tr>
+
+            {% for row in purchases %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+                <td>{{ row[4] }}</td>
+                <td>₹{{ "%.2f"|format(row[5] / 100) }}</td>
+                <td>₹{{ "%.2f"|format(row[6] / 100) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="empty-state">No purchases recorded yet.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

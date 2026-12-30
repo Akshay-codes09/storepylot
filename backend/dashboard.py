@@ -1,8 +1,5 @@
 import sqlite3
-
-DATABASE = "instance/storepylot.db"
-
-
+from backend.db_config import DATABASE
 def get_dashboard():
     connection = sqlite3.connect(DATABASE)
 

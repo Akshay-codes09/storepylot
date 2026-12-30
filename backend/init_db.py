@@ -1,16 +1,20 @@
-import os
 import sqlite3
+from backend.db_config import DATABASE
 
-os.makedirs("instance", exist_ok=True)
+connection = sqlite3.connect(DATABASE)
 
-connection = sqlite3.connect("instance/storepylot.db")
-
-with open("schema.sql") as file:
+with open("backend/schema.sql", "r") as file:
     connection.executescript(file.read())
 
+connection.commit()
+
 tables = connection.execute(
-    "SELECT name FROM sqlite_master WHERE type = 'table'"
+    "SELECT name FROM sqlite_master WHERE type='table'"
 ).fetchall()
-print(tables)
+
+print("DATABASE:", DATABASE)
+print("TABLES:", tables)
 
 connection.close()
+
+print("Database initialized successfully!")

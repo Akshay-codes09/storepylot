@@ -90,3 +90,9 @@ CREATE TABLE IF NOT EXISTS expenses (
     amount_paise INTEGER NOT NULL CHECK (amount_paise >= 0),
     description TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS customers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    phone TEXT,
+    address TEXT
+);

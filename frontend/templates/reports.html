@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Reports & Analytics - StorePylot{% endblock %}
+
+{% block page_heading %}Reports & Analytics{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h2>Business Reports</h2>
+    <p>Monitor your store's financial performance and transactions.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>Total Sales</h3>
+        <p>₹{{ "%.2f"|format(reports.total_sales) }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Purchases</h3>
+        <p>₹{{ "%.2f"|format(reports.total_purchases) }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Expenses</h3>
+        <p>₹{{ "%.2f"|format(reports.total_expenses) }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Refunds</h3>
+        <p>₹{{ "%.2f"|format(reports.total_refunds) }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Estimated Profit</h3>
+        <p>₹{{ "%.2f"|format(reports.estimated_profit) }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Sales Transactions</h3>
+        <p>{{ reports.total_transactions }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Purchase Records</h3>
+        <p>{{ reports.total_purchase_records }}</p>
+    </div>
+
+</div>
+
+{% endblock %}

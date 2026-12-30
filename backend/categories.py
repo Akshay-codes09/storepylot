@@ -1,6 +1,5 @@
 import sqlite3
-
-DATABASE = "instance/storepylot.db"
+from backend.db_config import DATABASE
 
 
 def add_category(name):

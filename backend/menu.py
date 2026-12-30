@@ -171,7 +171,7 @@ while True:
      expense_id = int(input("Expense ID: "))
      delete_expense(expense_id)  
     elif choice == "24":
-     data = get_dashboard()
+        data = get_dashboard()
 
     print("\n===== STOREPYLOT DASHBOARD =====")
     print("Total Products:", data[0])
