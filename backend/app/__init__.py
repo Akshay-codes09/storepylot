@@ -1,4 +1,4 @@
-
+import os
 from flask import Flask, render_template, request, redirect
 from backend import products
 from backend import customers
@@ -20,6 +20,19 @@ app = Flask(
     template_folder="../../frontend/templates",
     static_folder="../../frontend/static"
 )
+app.config["DEMO_MODE"] = (
+    os.environ.get("STOREPYLOT_DEMO_MODE") == "1"
+)
+
+
+@app.before_request
+def protect_demo():
+
+    if (
+        app.config["DEMO_MODE"]
+        and request.method not in ("GET", "HEAD", "OPTIONS")
+    ):
+        return "StorePylot is in read-only demo mode.", 403
 @app.route("/")
 def home():
     return render_template("landing.html")
