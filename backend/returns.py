@@ -4,6 +4,7 @@ from backend.db_config import DATABASE
 
 
 def add_return(sale_id, product_id, quantity, condition):
+
     if quantity <= 0:
         print("Quantity must be more than 0")
         return
@@ -70,6 +71,12 @@ def add_return(sale_id, product_id, quantity, condition):
                    WHERE id = ?""",
                 (quantity, product_id)
             )
+            connection.execute(
+                """INSERT INTO stock_movements
+                   (product_id, quantity, reason)
+                   VALUES (?, ?, ?)""",
+                (product_id, quantity, "Customer Return")
+            )
 
         connection.commit()
         print("Return processed. Refund: Rs.", refund_amount / 100)
@@ -80,21 +87,70 @@ def add_return(sale_id, product_id, quantity, condition):
 
     finally:
         connection.close()
-def get_returns():
+
+
+def get_return_options():
+
     connection = sqlite3.connect(DATABASE)
 
-    rows = connection.execute(
-        """SELECT returns.id,
-            returns.sale_id,
-       returns.return_date,
-       return_items.product_id,
-       return_items.quantity,
-       return_items.condition,
-       returns.refund_amount_paise
-           FROM returns
-           JOIN return_items
-           ON returns.id = return_items.return_id"""
-    ).fetchall()
+    try:
+        rows = connection.execute(
+            """SELECT
+                   s.id,
+                   si.product_id,
+                   s.sale_date,
+                   p.name,
+                   si.quantity,
+                   si.quantity - COALESCE((
+                       SELECT SUM(ri.quantity)
+                       FROM return_items ri
+                       JOIN returns r ON r.id = ri.return_id
+                       WHERE r.sale_id = s.id
+                       AND ri.product_id = si.product_id
+                   ), 0),
+                   COALESCE(c.name, 'Walk-in')
+               FROM sales s
+               JOIN sale_items si ON si.sale_id = s.id
+               JOIN products p ON p.id = si.product_id
+               LEFT JOIN customers c ON c.id = s.customer_id
+               WHERE si.quantity > COALESCE((
+                   SELECT SUM(ri.quantity)
+                   FROM return_items ri
+                   JOIN returns r ON r.id = ri.return_id
+                   WHERE r.sale_id = s.id
+                   AND ri.product_id = si.product_id
+               ), 0)
+               ORDER BY s.id DESC"""
+        ).fetchall()
 
-    connection.close()
-    return rows
+        return rows
+
+    finally:
+        connection.close()
+
+
+def get_returns():
+
+    connection = sqlite3.connect(DATABASE)
+
+    try:
+        rows = connection.execute(
+            """SELECT returns.id,
+                      returns.sale_id,
+                      returns.return_date,
+                      products.name,
+                      return_items.quantity,
+                      return_items.condition,
+                      returns.refund_amount_paise
+               FROM returns
+               JOIN return_items
+                   ON returns.id = return_items.return_id
+               JOIN products
+                   ON return_items.product_id = products.id
+               ORDER BY returns.id DESC"""
+        ).fetchall()
+
+        return rows
+
+    finally:
+        connection.close()

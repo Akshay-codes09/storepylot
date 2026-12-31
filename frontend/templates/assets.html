@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Assets Management - StorePylot{% endblock %}
+
+{% block page_heading %}Assets Management{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h2>Manage Store Assets</h2>
+    <p>Track and manage your store's equipment, furniture and other assets.</p>
+</div>
+
+<!-- ADD ASSET -->
+<div class="content-card">
+
+    <h3>Add New Asset</h3>
+
+    <form method="POST" action="/assets" class="category-form">
+
+        <input type="hidden" name="action" value="add">
+
+        <input type="text" name="name" placeholder="Asset Name" required>
+
+        <input type="text" name="category" placeholder="Category" required>
+
+        <input type="number" name="purchase_price" placeholder="Purchase Price (₹)"
+               step="0.01" min="0" required>
+
+        <input type="date" name="purchase_date" required>
+
+        <select name="condition" required>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Poor">Poor</option>
+        </select>
+
+        <button type="submit">+ Add Asset</button>
+
+    </form>
+
+</div>
+
+
+<!-- ASSET LIST -->
+<div class="content-card">
+
+    <h3>Asset Records</h3>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Asset Name</th>
+                    <th>Category</th>
+                    <th>Purchase Price</th>
+                    <th>Purchase Date</th>
+                    <th>Condition</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for asset in assets %}
+
+                <tr>
+                    <td>{{ asset[0] }}</td>
+                    <td>{{ asset[1] }}</td>
+                    <td>{{ asset[2] }}</td>
+                    <td>₹{{ "%.2f"|format(asset[3] / 100) }}</td>
+                    <td>{{ asset[4] }}</td>
+                    <td>{{ asset[5] }}</td>
+
+                    <td>
+
+                        <details>
+                            <summary>Edit</summary>
+
+                            <form method="POST" action="/assets">
+
+                                <input type="hidden" name="action" value="update">
+                                <input type="hidden" name="asset_id" value="{{ asset[0] }}">
+
+                                <input type="text" name="name" value="{{ asset[1] }}" required>
+
+                                <input type="text" name="category" value="{{ asset[2] }}" required>
+
+                                <input type="number" name="purchase_price"
+                                       value="{{ '%.2f'|format(asset[3] / 100) }}"
+                                       step="0.01" min="0" required>
+
+                                <input type="date" name="purchase_date"
+                                       value="{{ asset[4] }}" required>
+
+                                <select name="condition" required>
+                                    <option value="Good" {% if asset[5] == 'Good' %}selected{% endif %}>Good</option>
+                                    <option value="Fair" {% if asset[5] == 'Fair' %}selected{% endif %}>Fair</option>
+                                    <option value="Poor" {% if asset[5] == 'Poor' %}selected{% endif %}>Poor</option>
+                                </select>
+
+                                <button type="submit">Save Changes</button>
+
+                            </form>
+
+                        </details>
+
+                        <form method="POST" action="/assets">
+                            <input type="hidden" name="action" value="remove">
+                            <input type="hidden" name="asset_id" value="{{ asset[0] }}">
+                            <button type="submit">Remove</button>
+                        </form>
+
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="7">No assets added yet.</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

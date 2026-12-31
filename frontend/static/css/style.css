@@ -1,7 +1,14 @@
-
+```css
+/* ==========================================
+   GLOBAL STYLES
+========================================== */
 
 * {
     box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -9,22 +16,40 @@ body {
     font-family: Arial, sans-serif;
     background: #F5F7FB;
     color: #1E293B;
+    overflow-x: hidden;
 }
 
 a {
     text-decoration: none;
 }
 
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
 
-/* Main Layout */
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
 
 .layout {
     display: flex;
     min-height: 100vh;
 }
 
+.main-area {
+    flex: 1;
+    min-width: 0;
+    width: calc(100% - 250px);
+}
 
 
+/* ==========================================
+   SIDEBAR
+========================================== */
 
 .sidebar {
     width: 250px;
@@ -51,10 +76,15 @@ a {
 
 .nav-heading {
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
     color: #8991A5;
-    letter-spacing: 1px;
-    margin: 25px 10px 10px;
+    letter-spacing: 1.2px;
+    margin: 28px 12px 12px;
+    text-transform: uppercase;
+}
+
+nav .nav-heading:first-child {
+    margin-top: 15px;
 }
 
 .nav-link {
@@ -72,6 +102,7 @@ a {
     width: 20px;
     font-size: 17px;
     text-align: center;
+    flex-shrink: 0;
 }
 
 .nav-link:hover {
@@ -86,23 +117,36 @@ a {
 }
 
 
+/* ==========================================
+   MOBILE NAVIGATION CONTROLS
+========================================== */
 
-.main-area {
-    flex: 1;
-    min-width: 0;
+.sidebar-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.mobile-menu-toggle,
+.sidebar-close,
+.sidebar-overlay {
+    display: none;
 }
 
 
-
+/* ==========================================
+   TOPBAR
+========================================== */
 
 .topbar {
-    height: 75px;
+    min-height: 75px;
     background: white;
     border-bottom: 1px solid #E2E8F0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 30px;
+    gap: 15px;
 }
 
 .topbar h2 {
@@ -116,9 +160,13 @@ a {
 }
 
 
+/* ==========================================
+   MAIN CONTENT
+========================================== */
 
 .content {
     padding: 30px;
+    min-width: 0;
 }
 
 .content h2 {
@@ -126,86 +174,6 @@ a {
     margin-top: 0;
 }
 
-
-
-@media (max-width: 768px) {
-
-    .sidebar {
-        width: 190px;
-    }
-
-    .content {
-        padding: 20px;
-    }
-
-    .topbar {
-        padding: 0 20px;
-    }
-
-}
-.page-intro {
-    margin-bottom: 25px;
-}
-
-.page-intro h2 {
-    margin-bottom: 8px;
-}
-
-.page-intro p {
-    color: #64748B;
-    font-size: 14px;
-}
-
-.content-card {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    border: 1px solid #E2E8F0;
-    max-width: 850px;
-}
-
-.content-card h3 {
-    font-size: 17px;
-    margin-top: 0;
-}
-
-.category-form {
-    display: flex;
-    gap: 12px;
-    margin: 20px 0;
-}
-
-.category-form input {
-    flex: 1;
-    padding: 12px;
-    border: 1px solid #CBD5E1;
-    border-radius: 7px;
-    font-size: 14px;
-}
-
-.category-form button {
-    background: #4F46E5;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-.category-form button:hover {
-    background: #4338CA;
-}
-
-.content-card hr {
-    border: none;
-    border-top: 1px solid #E2E8F0;
-    margin: 25px 0;
-}
-
-.category-list {
-    padding-left: 20px;
-    line-height: 2.5;
-}
 .page-intro {
     margin-bottom: 30px;
 }
@@ -217,48 +185,102 @@ a {
 .page-intro p {
     color: #64748B;
     font-size: 14px;
+    line-height: 1.6;
 }
 
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
-}
 
-.stat-card {
+/* ==========================================
+   CONTENT CARDS
+========================================== */
+
+.content-card {
     background: white;
-    padding: 24px;
+    padding: 25px;
     border-radius: 12px;
     border: 1px solid #E2E8F0;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 25px;
+    overflow: hidden;
 }
 
-.stat-card h3 {
-    color: #64748B;
+.content-card h3 {
+    font-size: 17px;
+    margin-top: 0;
+}
+
+.content-card hr {
+    border: none;
+    border-top: 1px solid #E2E8F0;
+    margin: 25px 0;
+}
+
+
+/* ==========================================
+   FORMS
+========================================== */
+
+.category-form,
+.product-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.category-form input,
+.category-form select,
+.product-form input,
+.product-form select {
+    flex: 1 1 180px;
+    min-width: 0;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 7px;
+    background: white;
     font-size: 14px;
-    font-weight: normal;
-    margin: 0 0 18px;
+    color: #1E293B;
+    outline: none;
+    max-width: 100%;
 }
 
-.stat-card p {
-    font-size: 25px;
-    font-weight: bold;
-    color: #172554;
-    margin: 0;
+.category-form input:focus,
+.category-form select:focus,
+.product-form input:focus,
+.product-form select:focus {
+    border-color: #4F46E5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
 }
 
-@media (max-width: 900px) {
-    .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.category-form button,
+.product-form button {
+    flex: 0 0 auto;
+    background: #4F46E5;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
 }
 
-@media (max-width: 550px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
+.category-form button:hover,
+.product-form button:hover {
+    background: #4338CA;
 }
-/* Dashboard */
+
+.category-list {
+    padding-left: 20px;
+    line-height: 2.5;
+}
+
+
+/* ==========================================
+   DASHBOARD
+========================================== */
 
 .dashboard-intro {
     margin-bottom: 30px;
@@ -276,7 +298,7 @@ a {
 
 .dashboard-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
 }
 
@@ -286,114 +308,7 @@ a {
     border-radius: 12px;
     border: 1px solid #E2E8F0;
     transition: 0.25s ease;
-}
-
-.stat-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
-}
-
-.stat-card span {
-    color: #64748B;
-    font-size: 14px;
-}
-
-.stat-card h2 {
-    font-size: 27px;
-    margin: 15px 0 8px;
-    color: #191D2B;
-}
-
-.stat-card p {
-    color: #94A3B8;
-    font-size: 13px;
-}
-
-@media (max-width: 900px) {
-    .dashboard-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 550px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-}
-/* Purchase form layout fix */
-.category-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    align-items: center;
-}
-
-.category-form input {
-    flex: 1 1 200px;
     min-width: 0;
-    width: 100%;
-    box-sizing: border-box;
 }
 
-.category-form button {
-    flex: 0 0 auto;
-    box-sizing: border-box;
-    white-space: nowrap;
-}
-
-.content-card {
-    box-sizing: border-box;
-    max-width: 100%;
-    overflow: hidden;
-}
-/* Table Styling */
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    margin-top: 15px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: #ffffff;
-    border-radius: 10px;
-    overflow: hidden;
-}
-
-table th,
-table td {
-    padding: 14px 16px;
-    text-align: left;
-    border-bottom: 1px solid #e5e7eb;
-}
-
-table th {
-    background: #f3f4f6;
-    font-weight: 600;
-    color: #333333;
-}
-
-table td {
-    color: #444444;
-}
-
-table tr:hover {
-    background: #f9fafb;
-}
-/* Sidebar Section Headings */
-
-.nav-heading {
-    font-size: 11px;
-    font-weight: 700;
-    color: #8b9bb4;
-    letter-spacing: 1.2px;
-    margin: 28px 12px 12px;
-    text-transform: uppercase;
-}
-
-/* First heading spacing */
-nav .nav-heading:first-child {
-    margin-top: 15px;
-}
+.stat

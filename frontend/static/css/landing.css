@@ -149,14 +149,17 @@ body {
 }
 
 .hero-preview {
-    width: 48%;
-    min-height: 320px;
-    background: #E0E7FF;
-    border-radius: 18px;
+    width: 100%;
+    max-width: 1100px;
+    margin: 50px auto;
     padding: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
     overflow: hidden;
-    box-shadow: 0 20px 50px rgba(23, 37, 84, 0.12);
 }
+
 
 .hero-preview video {
     display: block;
@@ -447,4 +450,12 @@ body {
         flex-wrap: wrap;
         gap: 18px;
     }
+}
+.demo-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-radius: 12px;
 }

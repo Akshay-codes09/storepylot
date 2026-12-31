@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}Orders - StorePylot{% endblock %}
+
+{% block page_heading %}Order Management{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h2>Manage Orders</h2>
+    <p>Create customer orders and track their status.</p>
+</div>
+
+<div class="content-card">
+
+    <h3>Create New Order</h3>
+
+    <form method="POST" class="category-form">
+
+        <input type="hidden" name="action" value="add">
+
+        <select name="customer_id" required>
+            <option value="">Select Customer</option>
+
+            {% for customer in customers %}
+            <option value="{{ customer[0] }}">
+                {{ customer[1] }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <select name="product_id" required>
+            <option value="">Select Product</option>
+
+            {% for product in products %}
+            <option value="{{ product[0] }}"
+                {% if product[5] <= 0 %}disabled{% endif %}>
+                {{ product[1] }} — ₹{{ "%.2f"|format(product[4] / 100) }}
+                (Stock: {{ product[5] }})
+            </option>
+            {% endfor %}
+        </select>
+
+        <input
+            type="number"
+            name="quantity"
+            placeholder="Quantity"
+            min="1"
+            required
+        >
+
+        <button type="submit">+ Create Order</button>
+
+    </form>
+
+</div>
+
+<div class="content-card">
+
+    <div class="category-header">
+        <h3>Order History</h3>
+        <span>{{ orders|length }} Orders</span>
+    </div>
+
+    <div class="table-container">
+
+        <table class="data-table">
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for order in orders %}
+                <tr>
+                    <td>#{{ order[0] }}</td>
+                    <td>{{ order[1] }}</td>
+                    <td>{{ order[2] }}</td>
+                    <td>{{ order[3] }}</td>
+                    <td>{{ order[4] }}</td>
+                    <td>₹{{ "%.2f"|format(order[5] / 100) }}</td>
+                    <td>{{ order[6] }}</td>
+
+                    <td>
+                        <form method="POST"
+                              style="display:flex; gap:8px; align-items:center;">
+
+                            <input type="hidden" name="action" value="update">
+                            <input type="hidden" name="order_id" value="{{ order[0] }}">
+
+                            <select name="status">
+                                <option value="Pending" {% if order[6] == 'Pending' %}selected{% endif %}>Pending</option>
+                                <option value="Processing" {% if order[6] == 'Processing' %}selected{% endif %}>Processing</option>
+                                <option value="Completed" {% if order[6] == 'Completed' %}selected{% endif %}>Completed</option>
+                                <option value="Cancelled" {% if order[6] == 'Cancelled' %}selected{% endif %}>Cancelled</option>
+                            </select>
+
+                            <button type="submit">Update</button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="8" class="empty-state">
+                        No orders found.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

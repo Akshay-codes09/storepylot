@@ -17,13 +17,26 @@
 
     <form method="POST" class="category-form">
 
-        <input
-            type="number"
-            name="product_id"
-            placeholder="Product ID"
-            min="1"
-            required
-        >
+        <select name="customer_id">
+            <option value="">Walk-in Customer</option>
+
+            {% for customer in customers %}
+            <option value="{{ customer[0] }}">
+                {{ customer[1] }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <select name="product_id" required>
+    <option value="">Select Product</option>
+
+    {% for product in products %}
+    <option value="{{ product[0] }}" {% if product[5] <= 0 %}disabled{% endif %}>
+        {{ product[1] }} — ₹{{ "%.2f"|format(product[4] / 100) }}
+        (Stock: {{ product[5] }})
+    </option>
+    {% endfor %}
+</select>
 
         <input
             type="number"
@@ -37,7 +50,6 @@
             <option value="">Select Payment Method</option>
             <option value="Cash">Cash</option>
             <option value="UPI">UPI</option>
-            <option value="Card">Card</option>
         </select>
 
         <button type="submit">+ Record Sale</button>
@@ -60,7 +72,8 @@
                 <tr>
                     <th>Sale ID</th>
                     <th>Date</th>
-                    <th>Product ID</th>
+                    <th>Customer</th>
+                    <th>Product</th>
                     <th>Quantity</th>
                     <th>Total Amount</th>
                     <th>Payment Method</th>
@@ -73,6 +86,7 @@
                 <tr>
                     <td>{{ sale[0] }}</td>
                     <td>{{ sale[1] }}</td>
+                    <td>{{ sale[6] }}</td>
                     <td>{{ sale[2] }}</td>
                     <td>{{ sale[3] }}</td>
                     <td>₹{{ "%.2f"|format(sale[4] / 100) }}</td>
@@ -81,7 +95,7 @@
 
                 {% else %}
                 <tr>
-                    <td colspan="6" class="empty-state">
+                    <td colspan="7" class="empty-state">
                         No sales recorded yet.
                     </td>
                 </tr>

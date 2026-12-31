@@ -12,6 +12,8 @@
 
 <body>
 
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+
     <div class="layout">
 
         <!-- Sidebar -->
@@ -19,11 +21,11 @@
 
             <div class="logo">
                 StorePylot
+                <label for="sidebar-toggle" class="sidebar-close">×</label>
             </div>
 
             <nav>
 
-                <!-- OVERVIEW -->
                 <p class="nav-heading">OVERVIEW</p>
 
                 <a href="/dashboard" class="nav-link {% if request.path == '/dashboard' %}active{% endif %}">
@@ -31,8 +33,6 @@
                     <span>Dashboard</span>
                 </a>
 
-
-                <!-- INVENTORY MANAGEMENT -->
                 <p class="nav-heading">INVENTORY MANAGEMENT</p>
 
                 <a href="/products" class="nav-link {% if request.path == '/products' %}active{% endif %}">
@@ -45,8 +45,6 @@
                     <span>Categories</span>
                 </a>
 
-
-                <!-- PURCHASE MANAGEMENT -->
                 <p class="nav-heading">PURCHASE MANAGEMENT</p>
 
                 <a href="/suppliers" class="nav-link {% if request.path == '/suppliers' %}active{% endif %}">
@@ -59,8 +57,6 @@
                     <span>Purchases</span>
                 </a>
 
-
-                <!-- SALES MANAGEMENT -->
                 <p class="nav-heading">SALES MANAGEMENT</p>
 
                 <a href="/sales" class="nav-link {% if request.path == '/sales' %}active{% endif %}">
@@ -78,8 +74,6 @@
                     <span>Returns & Refunds</span>
                 </a>
 
-
-                <!-- FINANCE -->
                 <p class="nav-heading">FINANCE</p>
 
                 <a href="/expenses" class="nav-link {% if request.path == '/expenses' %}active{% endif %}">
@@ -92,17 +86,15 @@
                     <span>Reports & Analytics</span>
                 </a>
 
-
-                <!-- STORE MANAGEMENT -->
                 <p class="nav-heading">STORE MANAGEMENT</p>
 
-                <a href="#" class="nav-link">
+                <a href="/assets" class="nav-link {% if request.path == '/assets' %}active{% endif %}">
                     <span class="nav-icon">▣</span>
                     <span>Assets</span>
                 </a>
 
-                <a href="#" class="nav-link">
-                    <span class="nav-icon">▢</span>
+                <a href="/orders" class="nav-link {% if request.path == '/orders' %}active{% endif %}">
+                    <span class="nav-icon">▤</span>
                     <span>Orders</span>
                 </a>
 
@@ -110,11 +102,17 @@
 
         </aside>
 
+        <!-- Mobile Sidebar Overlay -->
+        <label for="sidebar-toggle" class="sidebar-overlay"></label>
 
         <!-- Main Content -->
         <div class="main-area">
 
             <header class="topbar">
+
+                <label for="sidebar-toggle" class="mobile-menu-toggle">
+                    ☰
+                </label>
 
                 <h2>{% block page_heading %}Dashboard{% endblock %}</h2>
 
@@ -123,7 +121,6 @@
                 </div>
 
             </header>
-
 
             <main class="content">
 

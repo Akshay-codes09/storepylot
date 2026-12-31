@@ -17,14 +17,27 @@
 
     <form method="POST" class="category-form">
 
-        <input type="number" name="sale_id"
-               placeholder="Sale ID" min="1" required>
+        <select name="sale_item" required>
+            <option value="">Select Sold Product</option>
 
-        <input type="number" name="product_id"
-               placeholder="Product ID" min="1" required>
+            {% for item in return_options %}
+            <option value="{{ item[0] }}:{{ item[1] }}">
+                Sale #{{ item[0] }} -
+                {{ item[6] }} -
+                {{ item[3] }}
+                (Remaining: {{ item[5] }})
+            </option>
+            {% endfor %}
 
-        <input type="number" name="quantity"
-               placeholder="Return Quantity" min="1" required>
+        </select>
+
+        <input
+            type="number"
+            name="quantity"
+            placeholder="Return Quantity"
+            min="1"
+            required
+        >
 
         <select name="condition" required>
             <option value="">Select Product Condition</option>
@@ -53,7 +66,7 @@
                     <th>Return ID</th>
                     <th>Sale ID</th>
                     <th>Date</th>
-                    <th>Product ID</th>
+                    <th>Product</th>
                     <th>Quantity</th>
                     <th>Condition</th>
                     <th>Refund Amount</th>
